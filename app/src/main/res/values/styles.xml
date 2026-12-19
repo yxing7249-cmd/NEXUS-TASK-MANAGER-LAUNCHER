@@ -1,0 +1,6 @@
+<resources>
+    <style name="LauncherNoDisplayTheme" parent="@android:style/Theme.NoDisplay">
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>
