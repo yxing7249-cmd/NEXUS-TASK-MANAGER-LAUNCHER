@@ -1,18 +1,20 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application
-        android:allowBackup="false"
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <application android:allowBackup="false"
         android:label="NEXUS TASK MANAGER LAUNCHER"
         android:theme="@style/LauncherNoDisplayTheme">
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"
-            android:excludeFromRecents="true"
-            android:noHistory="true"
+        <activity android:name=".MainActivity" android:exported="true"
+            android:excludeFromRecents="true" android:noHistory="true"
             android:finishOnTaskLaunch="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <service android:name=".KeepAliveService" android:exported="false" android:stopWithTask="false" />
+        <receiver android:name=".BootReceiver" android:enabled="true" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /></intent-filter>
+        </receiver>
     </application>
 </manifest>
